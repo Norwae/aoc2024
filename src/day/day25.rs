@@ -1,3 +1,3 @@
-use crate::unimplemented_day;
+use crate::*;
 
 unimplemented_day!();

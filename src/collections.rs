@@ -1,4 +1,5 @@
 use std::fmt::{Debug, Formatter};
+use std::mem;
 use std::mem::{ManuallyDrop, MaybeUninit};
 use std::ops::{Add, AddAssign, Index, IndexMut, Sub, SubAssign};
 
@@ -105,7 +106,7 @@ impl<T, const N: usize> AsRef<[T]> for ArrayBag<T, N> {
             // safe - we have read access, so empty_slot cannot change, and we ensure
             // no uninit exists past that threshold. Thus, the contract of slice_assume_init_ref is
             // fulfilled
-            MaybeUninit::slice_assume_init_ref(&self.storage[..self.empty_slot])
+            mem::transmute(&self.storage[..self.empty_slot])
         }
     }
 }

@@ -21,3 +21,4 @@ nom = "7.1.3"
 
 fxhash = "0.2.1"
 pathfinding = "4.12"
+log = "0.4.29"
